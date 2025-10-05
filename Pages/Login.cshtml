@@ -1,0 +1,68 @@
+﻿@page
+@model RazorAuthDemo.Pages.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-lg rounded-3">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">Welcome Back</h3>
+                    <small>Please login to your account</small>
+                </div>
+                <div class="card-body">
+                    <form method="post" novalidate>
+                        <div class="mb-3">
+                            <label asp-for="Input.Username" class="form-label"></label>
+                            <input asp-for="Input.Username" class="form-control" placeholder="Enter username" />
+                            <span asp-validation-for="Input.Username" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Input.Password" class="form-label"></label>
+                            <div class="input-group">
+                                <input asp-for="Input.Password" type="password" class="form-control" placeholder="Enter password" id="loginPassword" />
+                                <button type="button" class="btn btn-outline-secondary" id="toggleLoginPassword">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="Input.Password" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input asp-for="Input.RememberMe" class="form-check-input" />
+                            <label asp-for="Input.RememberMe" class="form-check-label"></label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+                <div class="card-footer text-center">
+                    <small>Don’t have an account? <a asp-page="/Register">Register here</a></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <!-- Bootstrap Icons for eye icon -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <script>
+        const loginPassword = document.getElementById("loginPassword");
+        const toggleLoginPassword = document.getElementById("toggleLoginPassword");
+
+        toggleLoginPassword.addEventListener("click", () => {
+            const type = loginPassword.type === "password" ? "text" : "password";
+            loginPassword.type = type;
+            toggleLoginPassword.innerHTML = type === "password"
+                ? '<i class="bi bi-eye"></i>'
+                : '<i class="bi bi-eye-slash"></i>';
+        });
+    </script>
+}

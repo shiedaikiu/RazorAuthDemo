@@ -1,0 +1,35 @@
+﻿@page
+@model RazorAuthDemo.Pages.LogoutModel
+@{
+    ViewData["Title"] = "Logged Out";
+}
+
+<div class="container mt-5 text-center">
+    <div class="card mx-auto" style="max-width: 500px;">
+        <div class="card-body">
+            <h2 class="card-title text-success mb-3">You've successfully logged out!</h2>
+            <p class="card-text mb-4">
+                Thank you for visiting. You will be redirected to the login page in <span id="countdown">5</span> seconds.
+            </p>
+            <a asp-page="/Login" class="btn btn-primary btn-lg">Login Now</a>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let countdownElement = document.getElementById('countdown');
+        let seconds = 5;
+
+        let timer = setInterval(() => {
+            seconds--;
+            countdownElement.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(timer);
+                window.location.href = '/Login';
+            }
+        }, 1000);
+    </script>
+}
+
+

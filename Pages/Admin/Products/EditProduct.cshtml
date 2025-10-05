@@ -1,0 +1,96 @@
+﻿@page "{id:int}"
+@model RazorAuthDemo.Pages.Admin.Products.EditProductModel
+@{
+    ViewData["Title"] = "Edit Product";
+}
+
+<h2>Edit Product</h2>
+
+<form method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="Product.Id" />
+
+    <div class="mb-3">
+        <label asp-for="Product.Name" class="form-label"></label>
+        <input asp-for="Product.Name" class="form-control" />
+        <span asp-validation-for="Product.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Description" class="form-label"></label>
+        <textarea asp-for="Product.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Price" class="form-label"></label>
+        <input asp-for="Product.Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Product.Stock" class="form-label"></label>
+        <input asp-for="Product.Stock" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category</label>
+        <select asp-for="Product.CategoryId" asp-items="Model.Categories" class="form-select"></select>
+    </div>
+
+    <div class="mb-3">
+        <label>Upload Image</label>
+        <input type="file" asp-for="Upload" class="form-control" />
+        @if (!string.IsNullOrEmpty(Model.Product.ImageUrl))
+        {
+            <p class="mt-2">Current Image:</p>
+            <img src="@Model.Product.ImageUrl" width="120" height="120" class="border" />
+        }
+    </div>
+    <div class="mb-3">
+        <label asp-for="Product.CategoryId" class="form-label"></label>
+        <select asp-for="Product.CategoryId" class="form-select" asp-items="Model.Categories"></select>
+        <span asp-validation-for="Product.CategoryId" class="text-danger"></span>
+    </div>
+    <h4>Product Features</h4>
+    <div id="features-list">
+        @for (int i = 0; i < (Model.Product.Features?.Count ?? 1); i++)
+        {
+            <div class="row mb-2">
+                <div class="col">
+                    <input type="text" name="Product.Features[@i].Name"
+                           value="@(Model.Product.Features != null && Model.Product.Features.Count > i ? Model.Product.Features[i].Name : "")"
+                           placeholder="Feature Name" class="form-control" />
+                </div>
+                <div class="col">
+                    <input type="text" name="Product.Features[@i].Value"
+                           value="@(Model.Product.Features != null && Model.Product.Features.Count > i ? Model.Product.Features[i].Value : "")"
+                           placeholder="Feature Value" class="form-control" />
+                </div>
+            </div>
+        }
+    </div>
+    <button type="button" class="btn btn-sm btn-primary mb-3" onclick="addFeature()">+ Add Feature</button>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-page="/Admin/Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+
+@section Scripts {
+    <script>
+        let featureIndex = @(Model.Product.Features?.Count ?? 1);
+
+        function addFeature() {
+            const container = document.getElementById("features-list");
+            const row = document.createElement("div");
+            row.classList.add("row", "mb-2");
+            row.innerHTML = `
+                <div class="col">
+                    <input type="text" name="Product.Features[${featureIndex}].Name" placeholder="Feature Name" class="form-control" />
+                </div>
+                <div class="col">
+                    <input type="text" name="Product.Features[${featureIndex}].Value" placeholder="Feature Value" class="form-control" />
+                </div>`;
+            container.appendChild(row);
+            featureIndex++;
+        }
+    </script>
+}
